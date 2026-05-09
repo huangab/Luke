@@ -1,13 +1,12 @@
 apply plugin: 'com.android.application'
 apply plugin: 'com.jakewharton.butterknife'
-apply plugin: 'me.tatarka.retrolambda'//lambda表达式
-apply plugin: 'com.antfortune.freeline'
+apply plugin: 'me.tatarka.retrolambda'
 android {
     signingConfigs {
         LuKe {
             keyAlias 'LuKe'
             keyPassword '921201985'
-            storeFile file('E:/bb/LuKe.jks')
+            storeFile file(System.getenv('LUKE_KEYSTORE') ?: "${rootProject.projectDir}/LuKe.jks")
             storePassword '941022'
         }
     }
@@ -82,7 +81,13 @@ android {
         compile name: 'SMSSDK-2.1.4', ext: 'aar'
         compile name: 'SMSSDKGUI-2.1.4', ext: 'aar'
         compile 'com.facebook.fresco:fresco:0.12.0'
-        compile 'com.squareup.okhttp:okhttp:2.7.2'
-        compile 'com.squareup.okhttp:okhttp-urlconnection:2.7.2'
-        compile 'com.zhy:okhttputils:2.6.2'
+        compile('com.squareup.okhttp:okhttp:2.7.2') {
+            exclude group: 'com.squareup.okio'
+        }
+        compile('com.squareup.okhttp:okhttp-urlconnection:2.7.2') {
+            exclude group: 'com.squareup.okio'
+        }
+        compile('com.zhy:okhttputils:2.6.2') {
+            exclude group: 'com.squareup.okhttp3'
+        }
     }
